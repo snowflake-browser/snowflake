@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>New Tab</title><link rel="icon" type="image/png" href="tab.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:"Avenir Next",-apple-system,sans-serif;color:#fff;
+ background:linear-gradient(180deg,#3a6ea8,#2a4a7d 55%,#0a1422)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+div{display:flex;align-items:center;gap:20px}
+img{width:84px;height:84px}
+h1{margin:0;font-size:40px;font-weight:200;letter-spacing:6px}
+b{font-weight:700}
+p{margin:4px;font-size:15px}
+footer{width:100%;padding:30px 0;text-align:center;background:#08101c}
+body.custom{background:#0a1422 center/cover no-repeat fixed;text-shadow:0 2px 12px #000a}
+body.custom footer,body.custom main>p{display:none}
+#s{display:none;width:min(520px,84vw)}body.custom.search #s{display:block}
+#s input{width:100%;box-sizing:border-box;padding:15px 24px;font:16px "Avenir Next",sans-serif;border-radius:30px;border:1px solid #fff5;background:#0008;color:#fff;outline:none;text-align:center}
+#c{position:fixed;right:16px;bottom:16px;text-align:right;text-shadow:none}
+#c summary{cursor:pointer;list-style:none;padding:7px 14px;border-radius:20px;background:#0007;font-size:13px;display:inline-block}
+#m{margin-top:8px;padding:14px;border-radius:14px;background:#101a2bf2;display:flex;flex-direction:column;gap:10px;text-align:left;font-size:13px}
+#m button{font:inherit;padding:7px;border:0;border-radius:8px;background:#2b4a70;color:#fff;cursor:pointer}
+</style>
+<main><div><img src="flake.png" alt=""><h1><b>SNOWFLAKE</b> BROWSER</h1></div><p>Private browsing with Tor and Mullvad DNS built in</p><form id="s" action="https://duckduckgo.com/"><input name="q" placeholder="Search"></form></main>
+<details id="c"><summary>Customize</summary><div id="m">
+<button id="pick">Choose image</button><input id="f" type="file" accept="image/*" hidden>
+<label><input id="bar" type="checkbox" disabled> Search bar <small id="hint">(needs a custom image)</small></label>
+<button id="reset">Remove image</button></div></details>
+<footer><p>Ads and trackers are blocked by uBlock Origin.</p><p>Use the Tor button for a separate Tor window.</p></footer>
+<script>
+const db=new Promise((ok,no)=>{const r=indexedDB.open("snowflake",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=no});
+const store=async(mode,fn)=>{const t=(await db).transaction("s",mode),r=fn(t.objectStore("s"));return new Promise(ok=>t.oncomplete=()=>ok(r.result))};
+let url;
+async function show(){
+  const img=await store("readonly",o=>o.get("image")),search=await store("readonly",o=>o.get("search"));
+  if(url)URL.revokeObjectURL(url);url=img&&URL.createObjectURL(img);
+  document.body.style.backgroundImage=img?`url("${url}")`:"";
+  document.body.classList.toggle("custom",!!img);document.body.classList.toggle("search",!!search);
+  bar.disabled=!img;bar.checked=!!(img&&search);hint.hidden=!!img;reset.hidden=!img;
+}
+const save=async(k,v)=>{await store("readwrite",o=>v===undefined?o.delete(k):o.put(v,k));show()};
+pick.onclick=()=>f.click();
+f.onchange=()=>f.files[0]&&save("image",f.files[0]);
+bar.onchange=()=>save("search",bar.checked);
+reset.onclick=()=>save("image");
+show();
+</script>

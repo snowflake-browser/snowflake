@@ -1,0 +1,43 @@
+/* Colors are left to Firefox's theme (same as Mullvad's), so Dark, Light and themes work */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  .tab-background { border-radius: 6px !important; box-shadow: none !important; outline: none !important; }
+  .tab-context-line, .tab-loading-burst { display: none !important; }
+  #firefox-view-button, #firefox-view-button + toolbarseparator { display: none !important; }
+  #snowflake-tor .toolbarbutton-icon, #snowflake-settings .toolbarbutton-icon { display: none !important; }
+  #snowflake-tor .toolbarbutton-text, #snowflake-settings .toolbarbutton-text { display: flex !important; font-weight: 700; }
+  #snowflake-panel div { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px; min-width: 260px; }
+  #snowflake-panel h3 { margin: 0; }
+  #snowflake-panel label { display: flex; gap: 10px; align-items: center; }
+  #snowflake-panel button { padding: 8px; }
+}
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  #policies-container, .policies-container, nav-notice, #policies-container-content,
+  moz-page-nav-button[view="paneExperimental"], moz-page-nav-button[view="paneMoreFromMozilla"],
+  moz-page-nav-button[view="paneAi"], moz-page-nav-button[view="paneAiFeatures"],
+  moz-page-nav-button[view="paneSync"], moz-page-nav-button[view="paneAbout"], #category-about-firefox, #helpButton,
+  setting-group[groupid="browserTheme"], setting-group[groupid="firefoxSuggest"], setting-group[groupid="recommendations"],
+  setting-group[groupid="dataCollection"], setting-group[groupid="relatedSettings"], setting-group[groupid="support"],
+  setting-group[groupid="defaultBrowserSync"], setting-group[groupid="account"], setting-group[groupid="sync"], setting-group[groupid="backup"],
+  #setting-control-relayIntegration, #setting-control-isNotDefaultPane, #setting-control-backupSettings, moz-promo,
+  #category-experimental, #category-more-from-mozilla, #category-ai-features { display: none !important; }
+}
+/* Hide Firefox's built-in themes; downloaded ones stay */
+@-moz-document url-prefix("about:addons") {
+  addon-card[addon-id="default-theme@mozilla.org"], addon-card[addon-id^="firefox-compact-"],
+  addon-card[addon-id^="firefox-alpenglow"] { display: none !important; }
+}
+/* Tor windows are purple and labelled */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root[snowflake-intor] #navigator-toolbox, :root[snowflake-intor] #nav-bar, :root[snowflake-intor] #TabsToolbar {
+    background: #3b1466 !important; color: #fff !important; }
+  :root[snowflake-intor] #navigator-toolbox { border-bottom: 3px solid #b98cff !important; }
+  :root[snowflake-intor] #nav-bar::before { content: "TOR WINDOW"; align-self: center; margin-inline: 8px; padding: 3px 10px;
+    border-radius: 8px; background: #b98cff; color: #1c0833; font-weight: 800; font-size: 11px; white-space: nowrap; }
+}
+/* No divider or scroll line beside the first tab */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #TabsToolbar .titlebar-spacer { border: none !important; }
+  #TabsToolbar toolbarseparator { display: none !important; }
+  #tabbrowser-arrowscrollbox::part(overflow-start-indicator), #tabbrowser-arrowscrollbox::part(overflow-end-indicator) {
+    border: none !important; background: none !important; box-shadow: none !important; }
+}

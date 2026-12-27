@@ -1,0 +1,16 @@
+user_pref("network.proxy.type", 1);
+user_pref("network.proxy.socks", "127.0.0.1");
+user_pref("network.proxy.socks_port", 9250);
+user_pref("network.proxy.socks_version", 5);
+user_pref("network.proxy.socks_remote_dns", true);
+user_pref("network.proxy.failover_direct", false);
+user_pref("network.proxy.allow_bypass", false);
+user_pref("network.proxy.no_proxies_on", "");
+user_pref("network.trr.mode", 5);
+user_pref("media.peerconnection.enabled", false);
+user_pref("privacy.resistFingerprinting", true);
+user_pref("privacy.resistFingerprinting.letterboxing", true);
+user_pref("browser.privatebrowsing.autostart", true);
+user_pref("browser.startup.page", 1);
+user_pref("browser.startup.homepage", "about:blank");
+user_pref("network.dns.blockDotOnion", false);

@@ -1,0 +1,4 @@
+// Snowflake
+pref("general.config.filename", "snowflake.cfg");
+pref("general.config.obscure_value", 0);
+pref("general.config.sandbox_enabled", false);
