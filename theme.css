@@ -41,3 +41,12 @@
   #tabbrowser-arrowscrollbox::part(overflow-start-indicator), #tabbrowser-arrowscrollbox::part(overflow-end-indicator) {
     border: none !important; background: none !important; box-shadow: none !important; }
 }
+/* The divider Firefox draws before the first tab */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #tabbrowser-tabs[orient="horizontal"]::before { display: none !important; }
+}
+/* Keep the close button inside narrow tabs */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  .tabbrowser-tab .tab-content { overflow: hidden !important; padding-inline: 8px !important; }
+  .tabbrowser-tab .tab-close-button { flex-shrink: 0 !important; margin-inline-end: -2px !important; }
+}
