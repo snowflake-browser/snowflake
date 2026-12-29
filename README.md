@@ -4,8 +4,8 @@ A privacy-focused browser built on Firefox ESR. It blocks ads, has a Tor window 
 
 ## Install
 - **macOS:** `bash build.sh` (then `bash make-dmg.sh` if you want a DMG)
-- **Windows:** `powershell -ExecutionPolicy Bypass -File windows\build.ps1`
-- **Linux (early):** `bash linux/build.sh`
+- **Windows:** `powershell -ExecutionPolicy Bypass -File build.ps1`
+- **Linux (early):** `bash build-linux.sh`
 
 The scripts download Firefox from Mozilla and Tor from the Tor Project. Run them again every few weeks for security updates.
 
@@ -15,7 +15,7 @@ The scripts download Firefox from Mozilla and Tor from the Tor Project. Run them
 - Please don't share built copies: they are modified Firefox.
 
 ## Third-party files
-- `create-dmg` and `support/`: see `create-dmg-LICENSE`
+- `create-dmg`: see `create-dmg-LICENSE`
 - `ahmia.png`: see `ahmia-LICENSE`
 
 ## License

@@ -1,7 +1,7 @@
 # Installs Snowflake into %LOCALAPPDATA%\Snowflake (Windows 10/11, 64-bit)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$src = Split-Path $PSScriptRoot
+$src = $PSScriptRoot
 $D = "$env:LOCALAPPDATA\Snowflake"
 $T = New-Item -ItemType Directory "$env:TEMP\snowflake-$(Get-Random)"
 Invoke-WebRequest 'https://download.mozilla.org/?product=firefox-esr-latest-ssl&os=win64&lang=en-US' -OutFile "$T\ff.exe"

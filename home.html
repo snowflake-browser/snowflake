@@ -17,11 +17,16 @@ body.custom footer,body.custom main>p{display:none}
 #c summary{cursor:pointer;list-style:none;padding:7px 14px;border-radius:20px;background:#0007;font-size:13px;display:inline-block}
 #m{margin-top:8px;padding:14px;border-radius:14px;background:#101a2bf2;display:flex;flex-direction:column;gap:10px;text-align:left;font-size:13px}
 #m button{font:inherit;padding:7px;border:0;border-radius:8px;background:#2b4a70;color:#fff;cursor:pointer}
+body.nologo main>div,body.nologo main>p{display:none}
+#t{display:none;font-size:64px;font-weight:200;margin:0}body.clock #t{display:block}
 </style>
-<main><div><img src="flake.png" alt=""><h1><b>SNOWFLAKE</b> BROWSER</h1></div><p>Private browsing with Tor and Mullvad DNS built in</p><form id="s" action="https://duckduckgo.com/"><input name="q" placeholder="Search"></form></main>
+<main><h2 id="t"></h2><div><img src="flake.png" alt=""><h1><b>SNOWFLAKE</b> BROWSER</h1></div><p>Private browsing with Tor and Mullvad DNS built in</p><form id="s" action="https://duckduckgo.com/"><input name="q" placeholder="Search"></form></main>
 <details id="c"><summary>Customize</summary><div id="m">
 <button id="pick">Choose image</button><input id="f" type="file" accept="image/*" hidden>
 <label><input id="bar" type="checkbox" disabled> Search bar <small id="hint">(needs a custom image)</small></label>
+<label><input id="nologo" type="checkbox"> Hide logo</label>
+<label><input id="clock" type="checkbox"> Clock</label>
+<label>Dim picture <input id="dim" type="range" min="0" max="80" step="10"></label>
 <button id="reset">Remove image</button></div></details>
 <footer><p>Ads and trackers are blocked by uBlock Origin.</p><p>Use the Tor button for a separate Tor window.</p></footer>
 <script>
@@ -31,7 +36,10 @@ let url;
 async function show(){
   const img=await store("readonly",o=>o.get("image")),search=await store("readonly",o=>o.get("search"));
   if(url)URL.revokeObjectURL(url);url=img&&URL.createObjectURL(img);
-  document.body.style.backgroundImage=img?`url("${url}")`:"";
+  const g=k=>store("readonly",o=>o.get(k)),n=await g("nologo"),c=await g("clock"),v=await g("dim")||0;
+  document.body.style.backgroundImage=img?`linear-gradient(rgba(0,0,0,${v/100}),rgba(0,0,0,${v/100})),url("${url}")`:"";
+  document.body.classList.toggle("nologo",!!n);document.body.classList.toggle("clock",!!c);
+  nologo.checked=!!n;clock.checked=!!c;dim.value=v;dim.disabled=!img;
   document.body.classList.toggle("custom",!!img);document.body.classList.toggle("search",!!search);
   bar.disabled=!img;bar.checked=!!(img&&search);hint.hidden=!!img;reset.hidden=!img;
 }
@@ -40,5 +48,12 @@ pick.onclick=()=>f.click();
 f.onchange=()=>f.files[0]&&save("image",f.files[0]);
 bar.onchange=()=>save("search",bar.checked);
 reset.onclick=()=>save("image");
+nologo.onchange=()=>save("nologo",nologo.checked);
+clock.onchange=()=>save("clock",clock.checked);
+dim.onchange=()=>save("dim",+dim.value);
+const tick=()=>t.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});tick();setInterval(tick,1000);
+s.onsubmit=e=>{const v=s.q.value.trim();
+  if(!/^https?:\/\/\S+$/i.test(v)&&!/^(localhost|[^\s\/]+\.[a-z]{2,})(:\d+)?(\/\S*)?$/i.test(v))return;
+  e.preventDefault();location.href=/^https?:/i.test(v)?v:"https://"+v};
 show();
 </script>

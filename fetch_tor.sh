@@ -10,7 +10,7 @@
 #   2. the OpenPGP signature of that file, made by the "Tor Browser Developers" key (needs gpg: brew install gnupg)
 # SKIP_SIGNATURE=1 keeps only the hash check, which proves nothing against someone who controls the download server.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")"
 
 EXPECTED_FPR="EF6E286DDA85EA2A4BA7DE684E2C6E8793298290"     # Tor Browser Developers signing key
 case "$(uname -m)" in
