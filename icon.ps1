@@ -12,5 +12,5 @@ Copy-Item $exe "$exe.bak" -Force
 & $tool $exe --set-icon "$D\snowflake\snowflake.ico" --set-version-string FileDescription Snowflake --set-version-string ProductName Snowflake
 if ($LASTEXITCODE) { Copy-Item "$exe.bak" $exe -Force; throw 'Could not change the icon, nothing was modified' }
 ie4uinit.exe -show
-Start-Process $exe
+Start-Process $exe -ArgumentList '-purgecaches'
 Write-Host 'Done. Snowflake has its own icon now.'
