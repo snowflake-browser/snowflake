@@ -50,3 +50,8 @@
   .tabbrowser-tab .tab-content { overflow: hidden !important; padding-inline: 8px !important; }
   .tabbrowser-tab .tab-close-button { flex-shrink: 0 !important; margin-inline-end: -2px !important; }
 }
+/* Tabs can shrink to just their icon; the selected one keeps room for the close button */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned], [selected], [closing])[fadein] { min-width: 38px !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected]:not([pinned]) { min-width: 72px !important; }
+}
