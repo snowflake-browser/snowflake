@@ -1,6 +1,7 @@
 # Installs Snowflake into %LOCALAPPDATA%\Snowflake (Windows 10/11, 64-bit)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $src = $PSScriptRoot
 $D = "$env:LOCALAPPDATA\Snowflake"
 $T = New-Item -ItemType Directory "$env:TEMP\snowflake-$(Get-Random)"
@@ -25,13 +26,22 @@ Copy-Item "$src\snowflake.ico" "$D\browser\chrome\icons\default\main-window.ico"
 # Rename Firefox to Snowflake in menus, settings, logos and error pages
 . "$src\omni.ps1"
 foreach ($j in "$D\omni.ja", "$D\browser\omni.ja") { Update-Omni $j $src }
-$v = (Invoke-RestMethod https://aus1.torproject.org/torbrowser/update_3/release/downloads.json).version
-$u = "https://archive.torproject.org/tor-package-archive/torbrowser/$v"; $f = "tor-expert-bundle-windows-x86_64-$v.tar.gz"
-Invoke-WebRequest "$u/$f" -OutFile "$T\$f"
-Invoke-WebRequest "$u/sha256sums-signed-build.txt" -OutFile "$T\sums.txt"
-if (-not (Select-String -Path "$T\sums.txt" -SimpleMatch "$((Get-FileHash "$T\$f").Hash.ToLower())  $f")) { throw 'Tor checksum mismatch' }
-New-Item -ItemType Directory -Force "$D\snowflake\tor" | Out-Null
-tar -xzf "$T\$f" -C "$D\snowflake\tor"
+# Tor. If it cannot be downloaded, install everything else anyway
+try {
+  $j = "$T\tor.json"
+  curl.exe -fsSL --retry 3 -o $j https://aus1.torproject.org/torbrowser/update_3/release/downloads.json
+  if ($LASTEXITCODE) { throw 'cannot reach torproject.org' }
+  $v = (Get-Content $j -Raw | ConvertFrom-Json).version
+  $u = "https://archive.torproject.org/tor-package-archive/torbrowser/$v"; $f = "tor-expert-bundle-windows-x86_64-$v.tar.gz"
+  curl.exe -fsSL --retry 3 -o "$T\$f" "$u/$f"
+  if ($LASTEXITCODE) { throw 'download failed' }
+  curl.exe -fsSL --retry 3 -o "$T\sums.txt" "$u/sha256sums-signed-build.txt"
+  if ($LASTEXITCODE -or -not (Select-String -Path "$T\sums.txt" -SimpleMatch "$((Get-FileHash "$T\$f").Hash.ToLower())  $f")) { throw 'checksum mismatch' }
+  New-Item -ItemType Directory -Force "$D\snowflake\tor" | Out-Null
+  tar -xzf "$T\$f" -C "$D\snowflake\tor"
+} catch {
+  Write-Warning "Tor was not installed ($_). Your network may block Tor. The rest of Snowflake will work; the Tor window will not."
+}
 $ws = New-Object -ComObject WScript.Shell
 foreach ($dir in 'Desktop', 'Programs') {
   $l = $ws.CreateShortcut("$([Environment]::GetFolderPath($dir))\Snowflake.lnk")
