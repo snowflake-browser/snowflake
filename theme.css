@@ -52,6 +52,13 @@
 }
 /* Tabs can shrink to just their icon; the selected one keeps room for the close button */
 @-moz-document url("chrome://browser/content/browser.xhtml") {
-  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned], [selected], [closing])[fadein] { min-width: 38px !important; }
-  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected]:not([pinned]) { min-width: 72px !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned], [selected], [closing])[fadein] { min-width: 26px !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned], [selected]) .tab-content { padding-inline: 5px !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected]:not([pinned]) { min-width: 60px !important; }
+}
+/* No line between the address bar and the page (themes draw one) */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root { --chrome-content-separator-color: transparent !important; --tabs-navbar-separator-color: transparent !important; }
+  #navigator-toolbox { border-bottom: none !important; }
+  #nav-bar, #PersonalToolbar, #browser, #tabbrowser-tabbox { border-block: none !important; box-shadow: none !important; outline: none !important; }
 }
